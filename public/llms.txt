@@ -1,0 +1,14 @@
+# TripTrack
+
+> Free, privacy-first road trip mileage, leftover fuel, route stops, and group expense splitter web app by Piyush Chandak.
+
+- Live App: https://piyush-chandak.github.io/trip-tracker/
+- Author: Piyush Chandak (https://piyush-chandak.github.io)
+- Storage: 100% client-side in the browser (localStorage) with one-click JSON backup export/import.
+
+## Key Features
+- **Accurate Mileage & Leftover Fuel Adjustment**: Computes true fuel efficiency (km/L) and cost per km using odometer readings, fuel refills, and start/end tank fuel levels.
+- **Splitwise-Style Group Expense Splitting**: Tracks who paid for fuel, food, tolls, stays, and activities, handles fuel-keeper leftover fuel credits, and calculates minimum-transfer settlements.
+- **Route Stops & Trip Checklist**: Plan waypoints, mark visited stops, and manage packing checklists.
+- **Analytics & Multi-Currency**: Visualizes category-wise and member-wise spending across INR (₹), USD ($), EUR (€), and GBP (£).
+- **Zero Sign-Up & Offline-Ready**: All trip data stays privately in the user's browser; supports JSON export/import and dark/light mode.

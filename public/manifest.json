@@ -1,0 +1,17 @@
+{
+  "name": "TripTrack — Road Trip Mileage, Fuel & Expense Planner",
+  "short_name": "TripTrack",
+  "description": "Track road trip mileage with leftover fuel adjustment, route stops, packing checklists, and Splitwise-style group expense splitting.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f4",
+  "theme_color": "#0b2924",
+  "icons": [
+    {
+      "src": "./logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

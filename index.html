@@ -1,776 +1,163 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripTrack — Road Trip Mileage, Fuel &amp; Expense Planner</title>
+  <meta name="description" content="Free road trip planner to track car mileage (km/L), leftover tank fuel, cost per km, route stops, packing checklists, and Splitwise-style group expense settlements. 100% private browser storage." />
+  <meta name="keywords" content="road trip expense tracker, car mileage calculator, leftover fuel mileage calculator, trip fuel cost splitter, Splitwise alternative for road trips, cost per km calculator, trip route planner, group travel expense splitter" />
+  <meta name="author" content="Piyush Chandak" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#0b2924" />
-  <title>TripTracker — Road Trip Mileage, Fuel &amp; Expense Planner</title>
+  <meta name="application-name" content="TripTrack" />
+  <link rel="canonical" href="https://piyush-chandak.github.io/trip-tracker/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TripTrack" />
+  <meta property="og:title" content="TripTrack — Road Trip Mileage, Fuel &amp; Expense Planner" />
+  <meta property="og:description" content="Calculate true road trip mileage with leftover fuel adjustment, track fuel &amp; food expenses, plan route stops, and settle group splits effortlessly." />
+  <meta property="og:url" content="https://piyush-chandak.github.io/trip-tracker/" />
+  <meta property="og:image" content="https://piyush-chandak.github.io/trip-tracker/logo.svg" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="en_GB" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="TripTrack — Road Trip Mileage, Fuel &amp; Expense Planner" />
+  <meta name="twitter:description" content="Track road trip mileage, leftover fuel, route stops, and Splitwise-style group expenses privately in your browser." />
+  <meta name="twitter:image" content="https://piyush-chandak.github.io/trip-tracker/logo.svg" />
+
+  <!-- App Logo, Favicons & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="apple-touch-icon" href="./logo.svg" />
+  <link rel="manifest" href="./manifest.json" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data for SEO, AEO (Answer Engines), and GEO (Generative AI Engines) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "TripTrack — Road Trip Mileage, Fuel & Expense Planner",
+        "url": "https://piyush-chandak.github.io/trip-tracker/",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Works in all modern web browsers.",
+        "description": "Free interactive road trip mileage, leftover fuel, route stops, and group expense planner. Computes true km/L fuel efficiency, cost per km, and minimum-transfer group settlements across INR, USD, EUR, and GBP.",
+        "author": {
+          "@type": "Person",
+          "name": "Piyush Chandak",
+          "url": "https://piyush-chandak.github.io"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "featureList": [
+          "Road trip mileage (km/L) and cost per km calculation",
+          "Leftover tank fuel adjustment for accurate net fuel consumption",
+          "Splitwise-style group expense splitting with minimum-transfer settlements",
+          "Fuel-keeper leftover fuel credit settlement",
+          "Route stops itinerary tracker and trip packing checklist",
+          "Interactive category and member spending analytics",
+          "Multi-currency support (INR, USD, EUR, GBP)",
+          "Private localStorage persistence with one-click JSON backup export and import"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Calculate Road Trip Mileage and Split Group Expenses",
+        "description": "Step-by-step guide to tracking odometer distance, leftover fuel, and group expenses on a road trip using TripTrack.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Create a trip and add members",
+            "text": "Click New Trip, enter your trip name, starting odometer reading, starting tank fuel (optional), and add the friends or travelers splitting expenses."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Log fuel refills and trip expenses",
+            "text": "Record fuel refills with litres and amount, plus food, tolls, stays, and activities—marking who paid and who shared each expense."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Enter ending odometer and leftover fuel",
+            "text": "At the end of the trip, enter the closing odometer and remaining tank fuel to calculate true net fuel consumed, exact mileage (km/L), and fuel-keeper credit."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Settle balances and review analytics",
+            "text": "Open the Members & Split tab to see minimum-transfer settlements, and use Analytics to inspect category and per-person spending."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does TripTrack calculate road trip mileage with leftover fuel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TripTrack calculates net fuel consumed as: Starting Fuel + Total Fuel Refilled - Ending Leftover Fuel. Dividing total distance (Ending Odometer - Starting Odometer) by net fuel consumed gives accurate real-world mileage in km/L even if you do not finish on an empty tank."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are leftover fuel credits handled when splitting expenses among friends?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When leftover fuel adjustment is enabled, the value of unused fuel remaining in the vehicle's tank at the end of the trip is credited back to the group and debited to the designated fuel keeper (vehicle owner), ensuring everyone pays only for the fuel actually consumed during the trip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does TripTrack require an account or upload my trip data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. TripTrack is 100% client-side and stores all your trips, expenses, route stops, and checklists privately in your browser's localStorage, with one-click JSON export and import for backups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does TripTrack minimize group settlement transfers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TripTrack computes each member's net balance (total paid minus total fair share) and matches the largest creditors with the largest debtors to generate the minimum number of settlement payments."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-
 <body>
-  <!-- Clean Responsive Header (Single compact row on mobile) -->
-  <header>
-    <div class="header-inner">
-      <div class="brand-wrap" id="brandHomeBtn" role="button" tabindex="0" title="Go to Trips list">
-        <div class="app-logo" aria-hidden="true">
-          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="44" height="44" rx="12" fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.25)"
-              stroke-width="1.5" />
-            <path d="M12 27.5h20M14 27.5l1.8-6.2a2.5 2.5 0 0 1 2.4-1.8h7.6a2.5 2.5 0 0 1 2.4 1.8l1.8 6.2" stroke="#fff"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <path
-              d="M12.5 27.5v3a1.5 1.5 0 0 0 1.5 1.5h1.5a1.5 1.5 0 0 0 1.5-1.5v-1h10v1a1.5 1.5 0 0 0 1.5 1.5H30a1.5 1.5 0 0 0 1.5-1.5v-3"
-              stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="16.5" cy="24.5" r="1.35" fill="#fbbf24" />
-            <circle cx="27.5" cy="24.5" r="1.35" fill="#fbbf24" />
-            <path d="M15.5 14.5c2.6-2.2 10.4-2.2 13 0" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1>TripTracker</h1>
-          <p class="header-sub">Road trip mileage, petrol, route stops &amp; split expenses.</p>
-        </div>
-      </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 
-      <div class="header-actions">
-        <button class="header-btn header-btn-accent" id="headerNewTripBtn" type="button">
-          <i class="fa-solid fa-plus"></i>
-          <span>New Trip</span>
-        </button>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FV1KFFW8WB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FV1KFFW8WB');
+  </script>
 
-        <button class="header-btn icon-btn" id="themeToggle" type="button" title="Toggle dark mode"
-          aria-label="Toggle dark mode">
-          <i class="fa-solid fa-moon" id="themeIcon"></i>
-        </button>
-
-        <div class="menu-wrap">
-          <button class="header-btn icon-btn" id="headerMenuBtn" type="button" title="Settings &amp; Backup"
-            aria-label="Settings and Backup" aria-expanded="false">
-            <i class="fa-solid fa-ellipsis-vertical"></i>
-          </button>
-          <div class="header-dropdown" id="headerDropdown" hidden>
-            <div class="dropdown-field">
-              <label for="currencySelect">Currency</label>
-              <select id="currencySelect" aria-label="Currency">
-                <option value="₹">INR (₹)</option>
-                <option value="$">USD ($)</option>
-                <option value="€">EUR (€)</option>
-                <option value="£">GBP (£)</option>
-              </select>
-            </div>
-            <div class="dropdown-sep"></div>
-            <button type="button" class="dropdown-item" id="exportBackupBtn">
-              <i class="fa-solid fa-download"></i> Export Backup (JSON)
-            </button>
-            <label class="dropdown-item" style="cursor:pointer;">
-              <i class="fa-solid fa-upload"></i> Import Backup (JSON)
-              <input type="file" id="importBackupInput" accept=".json" hidden />
-            </label>
-            <button type="button" class="dropdown-item" id="menuSampleBtn">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample Trips
-            </button>
-            <div class="dropdown-sep"></div>
-            <button type="button" class="dropdown-item danger" id="menuClearBtn">
-              <i class="fa-solid fa-trash"></i> Reset All Data
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ================= TRIPS LIST VIEW ================= -->
-    <section id="tripsListView">
-      <!-- Overall Summary Metrics -->
-      <div class="results" id="overallMetrics">
-        <div class="metric">
-          <div class="label">Total Trips</div>
-          <div class="value" id="statTotalTrips">0</div>
-          <div class="sub" id="statActiveTripsSub">0 active</div>
-        </div>
-        <div class="metric">
-          <div class="label">Total Distance</div>
-          <div class="value" id="statTotalDist">0 km</div>
-          <div class="sub" id="statTotalFuelSub">0 L fuel logged</div>
-        </div>
-        <div class="metric metric-highlight">
-          <div class="label">Overall Mileage</div>
-          <div class="value positive" id="statAvgMileage">--</div>
-          <div class="sub" id="statCostPerKmSub">Fuel cost/km: --</div>
-        </div>
-        <div class="metric">
-          <div class="label">Total Trip Spend</div>
-          <div class="value" id="statTotalSpend">₹0</div>
-          <div class="sub" id="statFuelShareSub">Fuel: ₹0</div>
-        </div>
-      </div>
-
-      <!-- Trips List Card -->
-      <div class="section">
-        <div class="section-head">
-          <div>
-            <h2>Your Trips</h2>
-            <p>Tap any trip to log petrol, track stops, view analytics &amp; split costs.</p>
-          </div>
-          <div class="table-tools">
-            <div class="view-toggle" id="tripFilterToggle" role="group" aria-label="Filter trips">
-              <button type="button" class="toggle-btn active" data-filter="all">All</button>
-              <button type="button" class="toggle-btn" data-filter="active">Active</button>
-              <button type="button" class="toggle-btn" data-filter="completed">Completed</button>
-            </div>
-            <div class="search-wrap">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="search" id="tripSearchInput" placeholder="Search trip, route, car..." />
-            </div>
-          </div>
-        </div>
-
-        <!-- Empty State -->
-        <div id="tripsEmptyState" class="empty-state" hidden>
-          <div class="empty-icon"><i class="fa-solid fa-compass"></i></div>
-          <h3>Ready for your next drive?</h3>
-          <p>Create a trip to track fuel fill-ups, real-world mileage, route halts, car prep checklist, and group
-            expense splits.</p>
-          <div class="empty-actions">
-            <button type="button" class="primary btn-auto" id="emptyNewTripBtn">
-              <i class="fa-solid fa-plus"></i> Create First Trip
-            </button>
-            <button type="button" class="secondary" id="loadSampleBtn">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample Trips
-            </button>
-          </div>
-        </div>
-
-        <!-- Trips Cards Grid -->
-        <div id="tripsGrid" class="trips-grid"></div>
-      </div>
-    </section>
-
-    <!-- ================= TRIP DETAIL VIEW ================= -->
-    <section id="tripDetailView" hidden>
-      <!-- Detail Header Card -->
-      <div class="detail-topbar">
-        <div class="detail-top-left">
-          <button type="button" class="reset btn-back" id="backToListBtn" title="Back to all trips">
-            <i class="fa-solid fa-arrow-left"></i> <span>Trips</span>
-          </button>
-
-          <div class="detail-title-wrap">
-            <div class="detail-title-row">
-              <h2 id="detailTripName">Trip Name</h2>
-              <span class="status-pill" id="detailTripStatus">Active</span>
-              <span class="tag-pill" id="detailTripType" hidden>Road Trip</span>
-            </div>
-            <div class="detail-meta" id="detailTripMeta">Route • Dates • Travelers</div>
-          </div>
-        </div>
-
-        <div class="detail-actions">
-          <button type="button" class="secondary" id="detailShareBtn" title="Copy WhatsApp-ready Trip Summary">
-            <i class="fa-solid fa-share-nodes"></i> <span>Share</span>
-          </button>
-          <button type="button" class="secondary" id="detailToggleStatusBtn" title="Toggle Active / Completed">
-            <i class="fa-solid fa-check"></i> <span id="detailToggleStatusText">Mark Done</span>
-          </button>
-          <button type="button" class="reset" id="detailEditTripBtn" title="Edit Trip">
-            <i class="fa-solid fa-pen"></i>
-          </button>
-          <button type="button" class="reset btn-danger-subtle" id="detailDeleteTripBtn" title="Delete Trip">
-            <i class="fa-solid fa-trash"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- 4 Key Trip Metrics -->
-      <div class="results">
-        <div class="metric">
-          <div class="label">Total Trip Spend</div>
-          <div class="value" id="dTotalCost">₹0</div>
-          <div class="sub" id="dPerPersonSub">1 traveler</div>
-        </div>
-        <div class="metric metric-highlight">
-          <div class="label">Trip Mileage</div>
-          <div class="value positive" id="dMileage">--</div>
-          <div class="sub" id="dFuelVolSub">0 L fuel</div>
-        </div>
-        <div class="metric">
-          <div class="label">Distance Driven</div>
-          <div class="value" id="dDistance">--</div>
-          <div class="sub" id="dOdoSub">Add odometer or km</div>
-        </div>
-        <div class="metric">
-          <div class="label">Cost per km</div>
-          <div class="value" id="dCostPerKm">--</div>
-          <div class="sub" id="dFuelPerKmSub">Fuel/km: --</div>
-        </div>
-      </div>
-
-      <!-- Live Insight Banner -->
-      <div class="insight-banner" id="detailInsightBanner">
-        <i class="fa-solid fa-sparkles"></i>
-        <span id="detailInsightText">Log fuel fill-ups or trip expenses below to see live mileage and cost
-          breakdown.</span>
-      </div>
-
-      <!-- Budget Bar (shown only if budget set) -->
-      <div class="budget-card" id="detailBudgetCard" hidden>
-        <div class="budget-head">
-          <span><i class="fa-solid fa-wallet"></i> Trip Budget: <strong id="dBudgetTotal">₹0</strong></span>
-          <span id="dBudgetStatus">0% used</span>
-        </div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar-fill" id="dBudgetBar" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Trip Section Tabs -->
-      <div class="detail-tabs-wrap">
-        <div class="detail-tabs" id="detailTabs" role="tablist">
-          <button type="button" class="dtab active" data-dtab="log">
-            <i class="fa-solid fa-gas-pump"></i> <span>Fuel &amp; Expenses</span>
-          </button>
-          <button type="button" class="dtab" data-dtab="analytics">
-            <i class="fa-solid fa-chart-pie"></i> <span>Analytics</span>
-          </button>
-          <button type="button" class="dtab" data-dtab="journey">
-            <i class="fa-solid fa-map-location-dot"></i> <span>Stops &amp; Prep</span>
-            <span class="tab-badge" id="prepBadge" hidden>0/0</span>
-          </button>
-          <button type="button" class="dtab" data-dtab="split">
-            <i class="fa-solid fa-users"></i> <span>Members &amp; Split</span>
-            <span class="tab-badge" id="membersBadge" hidden>1</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ============ TAB 1: FUEL & EXPENSES ============ -->
-      <div class="dtab-panel active" id="dpanel-log">
-        <div class="layout detail-layout">
-          <!-- LEFT PANEL: Quick Add Fuel / Expense Form -->
-          <aside class="panel add-entry-panel">
-            <div class="panel-header">
-              <h2 id="entryFormHeading">Add to Trip</h2>
-              <div class="presets" id="entryTypeToggle" role="group" aria-label="Entry type">
-                <button type="button" class="preset-chip active" data-entry-type="fuel">
-                  <i class="fa-solid fa-gas-pump"></i> Fuel
-                </button>
-                <button type="button" class="preset-chip" data-entry-type="expense">
-                  <i class="fa-solid fa-receipt"></i> Expense
-                </button>
-              </div>
-            </div>
-
-            <form id="entryForm">
-              <input type="hidden" id="entryEditId" />
-
-              <!-- Fuel Fields -->
-              <div id="fuelFieldsWrap">
-                <div class="calc-tip">Enter any 2 of Amount, Price/L, or Liters — 3rd auto-calculates</div>
-
-                <div class="field">
-                  <label for="fAmount">Amount Paid <span class="muted">Required</span></label>
-                  <div class="input-wrap">
-                    <span class="currency-prefix" data-curr>₹</span>
-                    <input id="fAmount" type="number" min="0" step="any" placeholder="e.g. 2000" />
-                  </div>
-                </div>
-
-                <div class="field-row-equal">
-                  <div class="field">
-                    <label for="fPrice">Price / L</label>
-                    <div class="input-wrap">
-                      <span class="currency-prefix" data-curr>₹</span>
-                      <input id="fPrice" type="number" min="0" step="any" placeholder="104.5" />
-                    </div>
-                  </div>
-                  <div class="field">
-                    <label for="fLiters">Quantity <span>Liters</span></label>
-                    <input id="fLiters" type="number" min="0" step="any" placeholder="19.14" />
-                  </div>
-                </div>
-
-                <div class="field-row-equal">
-                  <div class="field">
-                    <label for="fDate">Date</label>
-                    <input id="fDate" type="date" />
-                  </div>
-                  <div class="field">
-                    <label for="fOdo">Odometer <span>km (for leg avg)</span></label>
-                    <input id="fOdo" type="number" min="0" step="0.1" placeholder="Optional" />
-                  </div>
-                </div>
-
-                <div class="field">
-                  <label for="fStation">Petrol Pump / Location</label>
-                  <input id="fStation" type="text" placeholder="e.g. IndianOil NH48, Full tank" />
-                </div>
-              </div>
-
-              <!-- Expense Fields -->
-              <div id="expenseFieldsWrap" hidden>
-                <div class="field">
-                  <label>Category</label>
-                  <div class="cat-chips" id="expenseCatChips">
-                    <button type="button" class="cat-chip active" data-cat="Toll"><i class="fa-solid fa-road"></i>
-                      Toll</button>
-                    <button type="button" class="cat-chip" data-cat="Food"><i class="fa-solid fa-utensils"></i>
-                      Food</button>
-                    <button type="button" class="cat-chip" data-cat="Stay"><i class="fa-solid fa-bed"></i> Stay</button>
-                    <button type="button" class="cat-chip" data-cat="Parking"><i class="fa-solid fa-square-parking"></i>
-                      Parking</button>
-                    <button type="button" class="cat-chip" data-cat="Repair"><i class="fa-solid fa-wrench"></i>
-                      Repair</button>
-                    <button type="button" class="cat-chip" data-cat="Other"><i class="fa-solid fa-ellipsis"></i>
-                      Other</button>
-                  </div>
-                </div>
-
-                <div class="field-row-equal">
-                  <div class="field">
-                    <label for="eAmount">Amount</label>
-                    <div class="input-wrap">
-                      <span class="currency-prefix" data-curr>₹</span>
-                      <input id="eAmount" type="number" min="0" step="any" placeholder="e.g. 450" />
-                    </div>
-                  </div>
-                  <div class="field">
-                    <label for="eDate">Date</label>
-                    <input id="eDate" type="date" />
-                  </div>
-                </div>
-
-                <div class="field">
-                  <label for="eTitle">Description</label>
-                  <input id="eTitle" type="text" placeholder="e.g. Expressway FASTag, Highway Dhaba" />
-                </div>
-              </div>
-
-              <!-- Shared Splitwise Member Controls (Paid By + Split Between) -->
-              <div class="split-entry-box">
-                <div class="field" style="margin-bottom:8px;">
-                  <label for="entryPaidBy">Paid By <button type="button" class="inline-link-btn"
-                      id="quickManageMembersBtn">+ Manage members</button></label>
-                  <select id="entryPaidBy"></select>
-                </div>
-
-                <div class="field" id="splitAmongField" style="margin-bottom:0;" hidden>
-                  <label>
-                    <span>Split Equally Between</span>
-                    <button type="button" class="inline-link-btn" id="splitSelectAllBtn">Select All</button>
-                  </label>
-                  <div class="member-toggle-chips" id="splitAmongChips"></div>
-                </div>
-              </div>
-
-              <div class="btn-group">
-                <button type="submit" class="primary" id="entrySubmitBtn">
-                  <i class="fa-solid fa-plus"></i> Add Fuel Fill-up
-                </button>
-                <button type="button" class="reset" id="entryCancelEditBtn" hidden>Cancel</button>
-              </div>
-            </form>
-
-            <!-- Quick Distance / Odometer Updater -->
-            <div class="planner-box" style="margin-top: 12px;">
-              <div class="planner-toggle" id="quickOdoToggle">
-                <span class="planner-title">
-                  <i class="fa-solid fa-gauge-high"></i>
-                  Update Odometer / Distance
-                </span>
-                <i class="fa-solid fa-chevron-down muted" id="quickOdoChevron"></i>
-              </div>
-              <div class="planner-body" id="quickOdoBody" hidden>
-                <div class="field-row-equal">
-                  <div class="field">
-                    <label for="qStartOdo">Start Odo (km)</label>
-                    <input id="qStartOdo" type="number" min="0" step="0.1" placeholder="e.g. 20100" />
-                  </div>
-                  <div class="field">
-                    <label for="qEndOdo">End Odo (km)</label>
-                    <input id="qEndOdo" type="number" min="0" step="0.1" placeholder="e.g. 20640" />
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="qManualDist">Or Direct Distance (km)</label>
-                  <input id="qManualDist" type="number" min="0" step="0.1" placeholder="e.g. 540" />
-                </div>
-                <button type="button" class="secondary btn-full" id="saveQuickOdoBtn">
-                  <i class="fa-solid fa-check"></i> Save Distance
-                </button>
-              </div>
-            </div>
-          </aside>
-
-          <!-- RIGHT COLUMN: Breakdown + Entries List -->
-          <div class="dashboard">
-            <!-- Expense Category Breakdown Card -->
-            <div class="section compact-section" style="margin-top:0;">
-              <div class="section-head" style="margin-bottom:8px;">
-                <div>
-                  <h2>Cost Breakdown</h2>
-                  <p>Fuel vs tolls, food, stay &amp; other expenses</p>
-                </div>
-                <span class="mini-tag" id="breakdownFuelPct">Fuel: 0%</span>
-              </div>
-
-              <div class="segmented-bar" id="segmentedBar"></div>
-              <div class="breakdown-legend" id="breakdownLegend"></div>
-            </div>
-
-            <!-- Trip Entries Table / Cards -->
-            <div class="section" style="margin-top:0;">
-              <div class="section-head">
-                <div>
-                  <h2>Trip Entries (<span id="entriesCount">0</span>)</h2>
-                  <p>All petrol fill-ups and expenses logged for this trip</p>
-                </div>
-                <div class="table-tools">
-                  <div class="view-toggle" id="entryFilterToggle">
-                    <button type="button" class="toggle-btn active" data-efilter="all">All</button>
-                    <button type="button" class="toggle-btn" data-efilter="fuel">Fuel</button>
-                    <button type="button" class="toggle-btn" data-efilter="expense">Other</button>
-                  </div>
-                  <button type="button" class="reset btn-xs" id="exportTripCsvBtn" title="Export trip entries as CSV">
-                    <i class="fa-solid fa-file-csv"></i> CSV
-                  </button>
-                </div>
-              </div>
-
-              <div id="entriesEmpty" class="empty-inline" hidden>
-                No entries yet. Use the form to add your first petrol fill-up or toll expense.
-              </div>
-
-              <!-- Desktop Table -->
-              <div class="table-wrap desktop-table" id="entriesTableWrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Date</th>
-                      <th>Category &amp; Details</th>
-                      <th>Fuel / Info</th>
-                      <th>Amount</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="entriesTableBody"></tbody>
-                </table>
-              </div>
-
-              <!-- Mobile Cards -->
-              <div class="mobile-entries" id="entriesMobileList"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ============ TAB 2: ANALYTICS ============ -->
-      <div class="dtab-panel" id="dpanel-analytics">
-        <!-- Deep Efficiency & Trip Metrics Row -->
-        <div class="results results-analytics">
-          <div class="metric">
-            <div class="label">Consumption Rate</div>
-            <div class="value" id="anL100">--</div>
-            <div class="sub" id="anKmPer100Curr">--</div>
-          </div>
-          <div class="metric">
-            <div class="label">Avg Fuel Price</div>
-            <div class="value" id="anAvgPrice">--</div>
-            <div class="sub" id="anPriceRange">Min / Max: --</div>
-          </div>
-          <div class="metric">
-            <div class="label">Daily Average</div>
-            <div class="value" id="anCostPerDay">--</div>
-            <div class="sub" id="anKmPerDay">-- km/day</div>
-          </div>
-          <div class="metric">
-            <div class="label">Est. CO₂ Footprint</div>
-            <div class="value" id="anCo2">--</div>
-            <div class="sub" id="anCo2Sub">Based on fuel burned</div>
-          </div>
-        </div>
-
-        <!-- Visual Charts Grid -->
-        <div class="analytics-charts-grid">
-          <div class="section" style="margin-top:0;">
-            <div class="section-head">
-              <div>
-                <h2>Spend Distribution</h2>
-                <p>Share of every expense category on this trip</p>
-              </div>
-            </div>
-            <div class="donut-layout" id="analyticsDonutWrap"></div>
-          </div>
-
-          <div class="section" style="margin-top:0;">
-            <div class="section-head">
-              <div>
-                <h2>Daily Spending Trend</h2>
-                <p>How much was spent each day of the trip</p>
-              </div>
-              <span class="mini-tag" id="anPeakDayTag">Peak: --</span>
-            </div>
-            <div class="svg-chart-wrap" id="analyticsDailyChart"></div>
-          </div>
-        </div>
-
-        <!-- Fuel Fill-up Segment / Leg Mileage Analysis -->
-        <div class="section">
-          <div class="section-head">
-            <div>
-              <h2>Fuel Stops &amp; Segment Mileage</h2>
-              <p>Compare fuel pump rates and segment efficiency between odometer readings</p>
-            </div>
-          </div>
-          <div id="analyticsFuelLegs"></div>
-        </div>
-      </div>
-
-      <!-- ============ TAB 3: STOPS & PRE-TRIP CHECKLIST ============ -->
-      <div class="dtab-panel" id="dpanel-journey">
-        <div class="two-col-equal">
-          <!-- Route Stops / Halts Timeline -->
-          <div class="section" style="margin-top:0;">
-            <div class="section-head">
-              <div>
-                <h2>Route Stops &amp; Halts</h2>
-                <p>Plan waypoints, dhabas, viewpoints, or fuel halts along your drive</p>
-              </div>
-              <span class="mini-tag" id="stopsCountBadge">0 stops</span>
-            </div>
-
-            <form id="stopForm" class="inline-mini-form">
-              <input type="text" id="stopPlace" placeholder="Place / Halt (e.g. Amboli Ghat)" required />
-              <div class="stop-meta-row">
-                <input type="number" id="stopKm" min="0" step="1" placeholder="km mark (opt)" />
-                <input type="time" id="stopTime" aria-label="Stop time" />
-              </div>
-              <div class="inline-mini-row">
-                <input type="text" id="stopNote" placeholder="Note (e.g. Lunch halt, scenic stop)" />
-                <button type="submit" class="primary btn-auto">
-                  <i class="fa-solid fa-plus"></i> Add Stop
-                </button>
-              </div>
-            </form>
-
-            <div id="stopsTimeline" class="stops-timeline"></div>
-          </div>
-
-          <!-- Pre-Trip Car & Packing Checklist -->
-          <div class="section" style="margin-top:0;">
-            <div class="section-head">
-              <div>
-                <h2>Pre-Trip &amp; Car Checklist</h2>
-                <p id="checklistProgressText">Get your car and essentials road-ready</p>
-              </div>
-              <button type="button" class="secondary btn-xs" id="loadEssentialsBtn">
-                <i class="fa-solid fa-list-check"></i> Load Essentials
-              </button>
-            </div>
-
-            <div class="progress-bar-wrap" style="margin-bottom:12px;">
-              <div class="progress-bar-fill" id="checklistBar" style="width:0%"></div>
-            </div>
-
-            <form id="checklistForm" class="inline-mini-row" style="margin-bottom:12px;">
-              <input type="text" id="checkItemInput" placeholder="Add check item (e.g. Check tyre PSI, FASTag)..."
-                required />
-              <button type="submit" class="primary btn-auto">
-                <i class="fa-solid fa-plus"></i> Add
-              </button>
-            </form>
-
-            <div id="checklistItems" class="checklist-list"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ============ TAB 4: MEMBERS & SPLIT ============ -->
-      <div class="dtab-panel" id="dpanel-split">
-        <div class="two-col-equal">
-          <!-- Members Management & Balances -->
-          <div class="section" style="margin-top:0;">
-            <div class="section-head">
-              <div>
-                <h2>Trip Members (<span id="membersCountHeading">1</span>)</h2>
-                <p id="splitHeaderSub">Add, rename, or remove members &amp; track each person's share</p>
-              </div>
-              <button type="button" class="secondary btn-xs" id="copySettlementBtn">
-                <i class="fa-regular fa-copy"></i> Copy Split
-              </button>
-            </div>
-
-            <form id="addMemberForm" class="inline-mini-row" style="margin-bottom:12px;">
-              <input type="text" id="newMemberInput" placeholder="Add member name (e.g. Rahul, Priya)..." required />
-              <button type="submit" class="primary btn-auto">
-                <i class="fa-solid fa-user-plus"></i> Add
-              </button>
-            </form>
-
-            <div id="splitPaidList" class="split-list"></div>
-          </div>
-
-          <!-- Splitwise Settlement Plan -->
-          <div class="section" style="margin-top:0;">
-            <div class="section-head">
-              <div>
-                <h2>Who Pays Whom</h2>
-                <p>Minimum transfers to settle everyone evenly</p>
-              </div>
-            </div>
-            <div id="settlementList" class="settlement-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Create / Edit Trip Modal -->
-  <div id="tripModalOverlay" class="modal-overlay" hidden role="dialog" aria-modal="true"
-    aria-labelledby="tripModalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="tripModalTitle">Create New Trip</h2>
-        <button type="button" class="modal-close" id="closeTripModalBtn" aria-label="Close">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <form id="tripForm" class="modal-body">
-        <input type="hidden" id="tripEditId" />
-
-        <div class="field">
-          <label for="mTripName">Trip Name</label>
-          <input id="mTripName" type="text" required placeholder="e.g. Goa Road Trip, Lonavala Drive" />
-        </div>
-
-        <div class="field-row-equal">
-          <div class="field">
-            <label for="mTripFrom">From</label>
-            <input id="mTripFrom" type="text" placeholder="e.g. Pune" />
-          </div>
-          <div class="field">
-            <label for="mTripTo">To (Destination)</label>
-            <input id="mTripTo" type="text" placeholder="e.g. North Goa" />
-          </div>
-        </div>
-
-        <div class="field-row-equal">
-          <div class="field">
-            <label for="mTripType">Trip Type</label>
-            <select id="mTripType">
-              <option value="Road Trip">Road Trip</option>
-              <option value="Weekend Drive">Weekend Drive</option>
-              <option value="Family Trip">Family Trip</option>
-              <option value="Work / Office">Work / Office</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="mFuelType">Vehicle Fuel</label>
-            <select id="mFuelType">
-              <option value="Petrol">Petrol</option>
-              <option value="Diesel">Diesel</option>
-              <option value="CNG">CNG</option>
-              <option value="EV">Electric (EV)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field-row-equal">
-          <div class="field">
-            <label for="mTripStart">Start Date</label>
-            <input id="mTripStart" type="date" required />
-          </div>
-          <div class="field">
-            <label for="mTripEnd">End Date <span>Optional</span></label>
-            <input id="mTripEnd" type="date" />
-          </div>
-        </div>
-
-        <div class="field-row-equal">
-          <div class="field">
-            <label for="mStartOdo">Start Odometer <span>km</span></label>
-            <input id="mStartOdo" type="number" min="0" step="0.1" placeholder="Optional" />
-          </div>
-          <div class="field">
-            <label for="mEndOdo">End Odometer <span>km</span></label>
-            <input id="mEndOdo" type="number" min="0" step="0.1" placeholder="Fill after trip" />
-          </div>
-        </div>
-
-        <div class="field-row-equal">
-          <div class="field">
-            <label for="mManualDist">Or Direct Distance <span>km</span></label>
-            <input id="mManualDist" type="number" min="0" step="0.1" placeholder="e.g. 920" />
-          </div>
-          <div class="field">
-            <label for="mBudget">Budget <span>Optional</span></label>
-            <div class="input-wrap">
-              <span class="currency-prefix" data-curr>₹</span>
-              <input id="mBudget" type="number" min="0" step="any" placeholder="e.g. 15000" />
-            </div>
-          </div>
-        </div>
-
-        <div class="field" id="modalMembersField">
-          <label for="mMembersInput">Trip Members <span>Comma separated</span></label>
-          <input id="mMembersInput" type="text" placeholder="e.g. Me, Rahul, Amit, Neha" value="Me" />
-        </div>
-
-        <div class="field-row-equal">
-          <div class="field">
-            <label for="mVehicle">Car / Vehicle <span>Optional</span></label>
-            <input id="mVehicle" type="text" placeholder="e.g. Hyundai Creta SX" />
-          </div>
-          <div class="field">
-            <label for="mStatus">Status</label>
-            <select id="mStatus">
-              <option value="active">Active / Ongoing</option>
-              <option value="completed">Completed</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="mNotes">Notes <span>Optional</span></label>
-          <input id="mNotes" type="text" placeholder="Route highlights, companions..." />
-        </div>
-
-        <div class="modal-foot">
-          <button type="button" class="reset" id="cancelTripModalBtn">Cancel</button>
-          <button type="submit" class="primary btn-auto">
-            <i class="fa-solid fa-check"></i> Save Trip
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <strong>TripTracker</strong>
-        <span class="muted">•</span>
-        <span class="muted">Stored privately in your browser</span>
-      </div>
-      <div class="footer-actions">
-        <button type="button" class="link-subtle" id="footerSampleBtn">Load Sample Trips</button>
-        <span class="muted">•</span>
-        <button type="button" class="link-subtle danger-link" id="footerClearBtn">Reset All</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Toast Container -->
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-
-  <script src="app.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4918045934567366"
+    crossorigin="anonymous"></script>
 </body>
-
 </html>
